@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Kolm.co · Bottons Personalizados</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{--bg:#f5ede3;--bg2:#ede0d3;--card:#fdf7f2;--border:#dfd0c0;--accent:#b07d5a;--accent2:#8c5e3c;--text:#2e1f14;--muted:#9a7d6b;--tag-bg:#e8d5c3}
+    body{background:var(--bg);color:var(--text);font-family:'Jost',sans-serif;min-height:100vh}
+    body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E")}
+    .wrapper{max-width:540px;margin:0 auto;padding:52px 22px 120px;position:relative;z-index:1}
+    .header{text-align:center;margin-bottom:44px}
+    .tag{display:inline-block;background:var(--tag-bg);color:var(--accent2);font-size:10.5px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;padding:5px 16px;border-radius:100px;margin-bottom:20px;animation:rise .7s ease both}
+    h1{font-family:'Cormorant Garamond',serif;font-size:clamp(2.6rem,8vw,3.8rem);font-weight:600;line-height:1.1;letter-spacing:-.01em;margin-bottom:10px;animation:rise .7s .1s ease both}
+    h1 em{font-style:italic;color:var(--accent)}
+    .lead{font-size:.93rem;color:var(--muted);line-height:1.7;font-weight:300;animation:rise .7s .2s ease both}
+    .deco{display:flex;align-items:center;gap:12px;margin:32px 0;animation:rise .7s .3s ease both}
+    .deco::before,.deco::after{content:'';flex:1;height:1px;background:var(--border)}
+    .deco-dot{font-size:1.1rem;color:var(--accent);letter-spacing:4px}
+    .section-label{font-size:10px;text-transform:uppercase;letter-spacing:.2em;color:var(--muted);margin-bottom:14px}
+    .category-label{font-size:10px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--accent2);margin:24px 0 10px;display:flex;align-items:center;gap:10px}
+    .category-label::after{content:'';flex:1;height:1px;background:var(--border)}
+    .prazo-bar{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:13px 18px;margin-bottom:20px;animation:rise .6s .25s ease both}
+    .prazo-bar span{font-size:.82rem;color:var(--muted);font-weight:300}
+    .prazo-bar strong{color:var(--accent2);font-weight:500}
+    .gallery-section{margin-bottom:36px;animation:rise .6s .4s ease both}
+    .gallery-title{font-size:10px;text-transform:uppercase;letter-spacing:.2em;color:var(--muted);margin-bottom:14px}
+    .gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+    .gallery-item{aspect-ratio:1;border-radius:14px;overflow:hidden;background:var(--bg2);border:1px solid var(--border);cursor:pointer;transition:transform .2s,box-shadow .2s;position:relative}
+    .gallery-item:hover{transform:scale(1.03);box-shadow:0 6px 20px rgba(140,94,60,.18)}
+    .gallery-item img{width:100%;height:100%;object-fit:cover;display:block}
+    .gallery-add{aspect-ratio:1;border-radius:14px;border:2px dashed var(--border);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;cursor:pointer;transition:border-color .2s,background .2s}
+    .gallery-add:hover{border-color:var(--accent);background:var(--card)}
+    .gallery-add-icon{font-size:1.5rem;color:var(--muted)}
+    .gallery-add-label{font-size:.68rem;color:var(--muted);text-align:center;line-height:1.4}
+    .del-btn{position:absolute;top:5px;right:5px;background:rgba(46,31,20,.65);color:#fff;border:none;border-radius:50%;width:22px;height:22px;font-size:.7rem;cursor:pointer;display:none;align-items:center;justify-content:center;z-index:2}
+    .gallery-item:hover .del-btn{display:flex}
+    .products{display:flex;flex-direction:column;gap:10px;margin-bottom:28px}
+    .product-card{background:var(--card);border:1.5px solid var(--border);border-radius:18px;padding:18px 20px;display:flex;align-items:center;gap:14px;transition:border-color .2s,box-shadow .2s,transform .15s,opacity .3s;cursor:pointer;animation:rise .6s ease both;position:relative;overflow:hidden;user-select:none}
+    .product-card:not(.esgotado):hover{border-color:var(--accent);box-shadow:0 4px 22px rgba(176,125,90,.11);transform:translateY(-1px)}
+    .product-card.selected{border-color:var(--accent);background:#fef5ec;box-shadow:0 4px 22px rgba(176,125,90,.15)}
+    .product-card.esgotado{opacity:.5;cursor:not-allowed;background:#ede5dc}
+    .esgotado-stamp{display:none;position:absolute;top:12px;right:12px;background:#c0392b;color:#fff;font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:3px 10px;border-radius:100px}
+    .product-card.esgotado .esgotado-stamp{display:block}
+    .pin-icon{width:50px;height:50px;border-radius:50%;background:var(--bg2);border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0;position:relative}
+    .pin-size{position:absolute;bottom:-4px;right:-4px;background:var(--accent);color:#fff;font-size:8px;font-weight:600;padding:2px 5px;border-radius:100px}
+    .product-info{flex:1}
+    .product-name{font-family:'Cormorant Garamond',serif;font-size:1.08rem;font-weight:600;margin-bottom:2px;line-height:1.2}
+    .product-sub{font-size:.75rem;color:var(--muted);font-weight:300}
+    .product-price{text-align:right;flex-shrink:0}
+    .price-val{font-family:'Cormorant Garamond',serif;font-size:1.45rem;font-weight:600;color:var(--accent2);line-height:1}
+    .price-unit{font-size:.68rem;color:var(--muted);font-weight:300;display:block;margin-top:2px}
+    .qty-row{display:none;align-items:center;margin-top:12px;background:var(--bg2);border-radius:100px;overflow:hidden;border:1px solid var(--border);width:fit-content}
+    .product-card.selected .qty-row{display:flex}
+    .qty-btn{background:none;border:none;color:var(--accent2);font-size:1.1rem;width:36px;height:32px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .15s}
+    .qty-btn:hover{background:var(--border)}
+    .qty-val{font-size:.88rem;font-weight:500;min-width:28px;text-align:center;color:var(--text)}
+    .bulk-section{margin-bottom:36px;animation:rise .6s .5s ease both}
+    .bulk-toggle{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px 20px;cursor:pointer;transition:border-color .2s,box-shadow .2s;user-select:none}
+    .bulk-toggle:hover{border-color:var(--accent);box-shadow:0 3px 16px rgba(176,125,90,.1)}
+    .bulk-toggle-icon{font-size:1.2rem;flex-shrink:0}
+    .bulk-toggle-text{flex:1}
+    .bulk-toggle-title{font-size:.9rem;font-weight:500;color:var(--text)}
+    .bulk-toggle-sub{font-size:.75rem;color:var(--muted);font-weight:300;margin-top:1px}
+    .bulk-chevron{font-size:.8rem;color:var(--muted);transition:transform .25s;flex-shrink:0}
+    .bulk-chevron.open{transform:rotate(180deg)}
+    .bulk-body{display:none;margin-top:12px;background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden}
+    .bulk-body.open{display:block;animation:rise .25s ease}
+    .bulk-tier{padding:16px 20px;border-bottom:1px solid var(--border)}
+    .bulk-tier:last-child{border-bottom:none}
+    .bulk-tier-header{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+    .bulk-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0}
+    .bulk-tier-label{font-size:.82rem;font-weight:500;color:var(--accent2)}
+    .bulk-rows{display:flex;flex-direction:column;gap:6px}
+    .bulk-row{display:flex;align-items:center;justify-content:space-between}
+    .bulk-row-name{font-size:.8rem;color:var(--muted);font-weight:300}
+    .bulk-row-price{font-family:'Cormorant Garamond',serif;font-size:1rem;font-weight:600;color:var(--accent2)}
+    .bulk-note{margin:14px 20px;font-size:.76rem;color:var(--muted);line-height:1.6;padding:12px 14px;background:var(--bg2);border-radius:10px;border-left:3px solid var(--accent)}
+    .cart-bar{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(100px);background:var(--accent2);color:#fff;border-radius:100px;padding:14px 26px;display:flex;align-items:center;gap:14px;box-shadow:0 8px 32px rgba(0,0,0,.22);transition:transform .35s cubic-bezier(.34,1.56,.64,1);z-index:99;cursor:pointer;max-width:calc(100vw - 44px);font-family:'Jost',sans-serif;border:none;outline:none}
+    .cart-bar.visible{transform:translateX(-50%) translateY(0)}
+    .cart-bar:hover{background:#7a5233}
+    .cart-label{font-size:.9rem;font-weight:500}
+    .cart-total{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:600;margin-left:auto}
+    .overlay{position:fixed;inset:0;background:rgba(46,31,20,.45);z-index:200;display:none;align-items:flex-end;justify-content:center;backdrop-filter:blur(3px)}
+    .overlay.open{display:flex;animation:fadeIn .2s ease}
+    .modal{background:var(--card);border-radius:28px 28px 0 0;padding:28px 24px 40px;width:100%;max-width:540px;max-height:90vh;overflow-y:auto;animation:slideUp .3s cubic-bezier(.34,1.2,.64,1)}
+    .modal-handle{width:40px;height:4px;background:var(--border);border-radius:100px;margin:0 auto 24px}
+    .modal-title{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:600;margin-bottom:20px}
+    .cart-items{display:flex;flex-direction:column;gap:10px;margin-bottom:20px}
+    .cart-item{display:flex;align-items:center;gap:12px;background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:14px 16px}
+    .ci-icon{font-size:1.2rem;width:36px;text-align:center;flex-shrink:0}
+    .ci-info{flex:1}
+    .ci-name{font-size:.9rem;font-weight:500;line-height:1.3}
+    .ci-size{font-size:.75rem;color:var(--muted);font-weight:300}
+    .ci-qty{font-size:.78rem;color:var(--accent2);font-weight:500;margin-top:2px}
+    .ci-price{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:600;color:var(--accent2);text-align:right;flex-shrink:0}
+    .cart-divider{height:1px;background:var(--border);margin:4px 0}
+    .totals-block{margin:12px 0 20px}
+    .total-row{display:flex;justify-content:space-between;align-items:center;padding:5px 0}
+    .tr-label{font-size:.83rem;color:var(--muted);font-weight:300}
+    .tr-val{font-size:.9rem;font-weight:500;color:var(--text)}
+    .tr-discount .tr-label,.tr-discount .tr-val{color:#2e7d32}
+    .total-final-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0 4px}
+    .tf-label{font-size:.9rem;font-weight:500}
+    .tf-val{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:600;color:var(--accent2)}
+    .obs-section{margin-bottom:20px}
+    .obs-label{font-size:.8rem;font-weight:500;color:var(--text);margin-bottom:8px;display:block}
+    .obs-textarea{width:100%;background:var(--bg2);border:1.5px solid var(--border);border-radius:14px;padding:12px 16px;font-family:'Jost',sans-serif;font-size:.85rem;color:var(--text);outline:none;resize:none;line-height:1.6;transition:border-color .2s;min-height:80px}
+    .obs-textarea:focus{border-color:var(--accent)}
+    .obs-textarea::placeholder{color:var(--muted);font-weight:300}
+    .coupon-section{margin-bottom:20px}
+    .coupon-toggle{display:flex;align-items:center;gap:8px;cursor:pointer;width:fit-content}
+    .coupon-toggle-label{font-size:.8rem;color:var(--accent);font-weight:500;text-decoration:underline;text-underline-offset:3px}
+    .coupon-form{display:none;margin-top:12px}
+    .coupon-form.open{display:block;animation:rise .25s ease}
+    .coupon-input-row{display:flex;gap:8px}
+    .coupon-input{flex:1;background:var(--bg2);border:1.5px solid var(--border);border-radius:12px;padding:11px 16px;font-family:'Jost',sans-serif;font-size:.88rem;color:var(--text);outline:none;text-transform:uppercase;letter-spacing:.06em;transition:border-color .2s}
+    .coupon-input:focus{border-color:var(--accent)}
+    .coupon-input::placeholder{text-transform:none;letter-spacing:0;color:var(--muted);font-size:.82rem}
+    .coupon-apply{background:var(--accent);color:#fff;border:none;border-radius:12px;padding:11px 20px;font-family:'Jost',sans-serif;font-size:.82rem;font-weight:500;cursor:pointer;white-space:nowrap;transition:background .15s}
+    .coupon-apply:hover{background:var(--accent2)}
+    .coupon-msg{margin-top:8px;font-size:.78rem;line-height:1.5;padding:8px 12px;border-radius:8px;display:none}
+    .coupon-msg.success{display:block;background:#e8f5e9;color:#2e7d32;border:1px solid #c8e6c9}
+    .coupon-msg.error{display:block;background:#fdecea;color:#c62828;border:1px solid #ffcdd2}
+    .coupon-active-badge{display:inline-flex;align-items:center;gap:6px;background:#e8f5e9;color:#2e7d32;border:1px solid #c8e6c9;border-radius:100px;padding:4px 12px;font-size:.75rem;font-weight:500;margin-top:10px}
+    .coupon-remove{background:none;border:none;cursor:pointer;color:#2e7d32;font-size:.9rem;line-height:1;padding:0 2px}
+    .pix-box-modal{background:#fff;border:1px dashed var(--border);border-radius:10px;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+    .pix-key-m{font-size:.7rem;font-family:monospace;color:var(--accent2);font-weight:600;word-break:break-all;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .copy-sm{background:var(--accent);color:#fff;border:none;border-radius:7px;padding:6px 12px;font-size:.72rem;font-weight:500;cursor:pointer;font-family:'Jost',sans-serif;white-space:nowrap;transition:background .15s;flex-shrink:0}
+    .copy-sm:hover{background:var(--accent2)}
+    .pix-hint-m{font-size:.75rem;color:var(--muted);margin-bottom:18px}
+    .order-box{background:var(--bg2);border:1.5px dashed var(--accent);border-radius:16px;padding:18px 20px;margin-bottom:20px;display:none}
+    .order-code-label{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+    .order-text{font-size:.82rem;line-height:1.7;color:var(--text);white-space:pre-wrap;word-break:break-word}
+    .success-screen{display:none;text-align:center;padding:12px 8px 4px}
+    .success-icon{font-size:3rem;margin-bottom:16px;animation:pop .4s cubic-bezier(.34,1.56,.64,1)}
+    .success-title{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:600;margin-bottom:10px}
+    .success-text{font-size:.88rem;color:var(--muted);line-height:1.7;font-weight:300;margin-bottom:24px}
+    .success-code{display:inline-block;background:var(--bg2);border:1px dashed var(--accent);border-radius:12px;padding:10px 20px;font-family:monospace;font-size:.85rem;color:var(--accent2);font-weight:600;margin-bottom:24px;word-break:break-all}
+    .no-wpp{background:#fff8f0;border:1px solid #f0d9be;border-left:3px solid #e0a060;border-radius:14px;padding:14px 18px;margin-bottom:14px;display:flex;gap:10px;align-items:flex-start}
+    .no-wpp-text{font-size:.78rem;color:var(--muted);line-height:1.6;font-weight:300}
+    .no-wpp-text strong{color:var(--text);font-weight:500}
+    .btn-primary{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:16px;border-radius:100px;background:var(--accent2);color:#fff;font-family:'Jost',sans-serif;font-size:.92rem;font-weight:500;letter-spacing:.03em;text-decoration:none;border:none;cursor:pointer;transition:background .2s,transform .15s,box-shadow .2s;box-shadow:0 4px 18px rgba(140,94,60,.25);margin-bottom:10px}
+    .btn-primary:hover{background:#7a5233;transform:translateY(-1px);box-shadow:0 8px 24px rgba(140,94,60,.3)}
+    .btn-secondary{display:flex;align-items:center;justify-content:center;width:100%;padding:13px;border-radius:100px;background:transparent;color:var(--muted);font-family:'Jost',sans-serif;font-size:.85rem;border:1px solid var(--border);cursor:pointer;transition:border-color .2s,color .2s}
+    .btn-secondary:hover{border-color:var(--accent);color:var(--accent2)}
+    .admin-wrap{display:none;max-width:540px;margin:0 auto;padding:32px 22px 60px;position:relative;z-index:1}
+    .admin-tabs{display:flex;gap:6px;margin-bottom:28px;background:var(--bg2);border-radius:14px;padding:5px}
+    .admin-tab{flex:1;padding:9px 4px;border:none;border-radius:10px;font-family:'Jost',sans-serif;font-size:.78rem;font-weight:500;cursor:pointer;background:transparent;color:var(--muted);transition:background .2s,color .2s}
+    .admin-tab.active{background:var(--card);color:var(--accent2);box-shadow:0 2px 8px rgba(0,0,0,.08)}
+    .admin-panel{display:none}
+    .admin-panel.active{display:block;animation:rise .3s ease}
+    .admin-section-title{font-size:.72rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:20px 0 10px}
+    .admin-section-title:first-child{margin-top:0}
+    .admin-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;margin-bottom:16px}
+    .toggle-row{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border)}
+    .toggle-row:last-child{border-bottom:none;padding-bottom:0}
+    .toggle-name{font-size:.85rem;color:var(--text)}
+    .toggle-switch{position:relative;width:42px;height:24px;flex-shrink:0}
+    .toggle-switch input{display:none}
+    .toggle-track{position:absolute;inset:0;border-radius:100px;background:var(--border);cursor:pointer;transition:background .25s}
+    .toggle-track::after{content:'';position:absolute;top:4px;left:4px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .25s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+    .toggle-switch input:checked+.toggle-track{background:#d94f4f}
+    .toggle-switch input:checked+.toggle-track::after{transform:translateX(18px)}
+    .coupon-admin-item{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border)}
+    .coupon-admin-item:last-child{border-bottom:none;padding-bottom:0}
+    .coupon-admin-info{font-size:.85rem;color:var(--text)}
+    .coupon-admin-info span{color:var(--muted);font-size:.75rem;margin-left:8px}
+    .coupon-del{background:var(--bg2);border:1px solid var(--border);border-radius:8px;color:var(--muted);font-size:.75rem;padding:5px 12px;cursor:pointer;font-family:'Jost',sans-serif;transition:background .15s,color .15s}
+    .coupon-del:hover{background:#fdecea;color:#c62828;border-color:#ffcdd2}
+    .coupon-add-row{display:flex;gap:8px;margin-top:14px}
+    .coupon-add-input{flex:1;background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:9px 14px;font-family:'Jost',sans-serif;font-size:.82rem;color:var(--text);outline:none;text-transform:uppercase;letter-spacing:.05em;transition:border-color .2s}
+    .coupon-add-input:focus{border-color:var(--accent)}
+    .coupon-add-input::placeholder{text-transform:none;letter-spacing:0;color:var(--muted)}
+    .coupon-pct-input{width:64px;background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:9px 10px;font-family:'Jost',sans-serif;font-size:.82rem;color:var(--text);outline:none;text-align:center}
+    .coupon-add-btn{background:var(--accent);color:#fff;border:none;border-radius:10px;padding:9px 16px;font-family:'Jost',sans-serif;font-size:.82rem;font-weight:500;cursor:pointer;white-space:nowrap;transition:background .15s}
+    .coupon-add-btn:hover{background:var(--accent2)}
+    .stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px}
+    .stat-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px 16px}
+    .stat-label{font-size:.72rem;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);margin-bottom:6px}
+    .stat-val{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:600;color:var(--accent2);line-height:1}
+    .stat-sub{font-size:.72rem;color:var(--muted);margin-top:3px}
+    .filter-row{display:flex;gap:7px;margin-bottom:16px;flex-wrap:wrap}
+    .filter-btn{background:var(--bg2);border:1px solid var(--border);border-radius:100px;padding:6px 13px;font-family:'Jost',sans-serif;font-size:.75rem;font-weight:500;color:var(--muted);cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+    .filter-btn.active{background:var(--accent2);color:#fff;border-color:var(--accent2)}
+    .order-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px 18px 14px;margin-bottom:10px;transition:border-color .2s}
+    .order-card:hover{border-color:var(--accent)}
+    .order-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+    .order-num{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:600;color:var(--accent2)}
+    .order-date{font-size:.73rem;color:var(--muted);margin-top:2px}
+    .order-obs{font-size:.76rem;color:var(--muted);font-style:italic;margin-bottom:8px;line-height:1.5;background:var(--bg2);border-radius:8px;padding:7px 10px}
+    .order-status{font-size:.72rem;font-weight:500;padding:5px 12px;border-radius:100px;cursor:pointer;border:1px solid transparent;font-family:'Jost',sans-serif;outline:none}
+    .s-pendente{background:#fff3e0;color:#e65100;border-color:#ffe0b2}
+    .s-confirmado{background:#e8f5e9;color:#2e7d32;border-color:#c8e6c9}
+    .s-entregue{background:#e3f2fd;color:#1565c0;border-color:#bbdefb}
+    .s-cancelado{background:#fdecea;color:#c62828;border-color:#ffcdd2}
+    .order-items-list{font-size:.8rem;color:var(--muted);line-height:1.8;margin-bottom:10px}
+    .order-footer{display:flex;align-items:center;justify-content:space-between}
+    .order-coupon{font-size:.73rem;color:#2e7d32;background:#e8f5e9;padding:3px 10px;border-radius:100px}
+    .order-total{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:600;color:var(--accent2)}
+    .order-del{background:none;border:none;font-size:.85rem;cursor:pointer;color:var(--muted);padding:4px 8px;border-radius:8px;transition:background .15s}
+    .order-del:hover{background:#fdecea;color:#c62828}
+    .empty-state{text-align:center;padding:48px 20px;color:var(--muted)}
+    .empty-state .e-icon{font-size:2.5rem;margin-bottom:12px}
+    .empty-state p{font-size:.85rem;line-height:1.6}
+    .export-btn{display:flex;align-items:center;gap:8px;background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:10px 16px;font-family:'Jost',sans-serif;font-size:.8rem;font-weight:500;color:var(--accent2);cursor:pointer;transition:background .15s;margin-bottom:20px}
+    .export-btn:hover{background:var(--border)}
+    .lightbox{position:fixed;inset:0;background:rgba(46,31,20,.85);z-index:300;display:none;align-items:center;justify-content:center;padding:24px;backdrop-filter:blur(4px)}
+    .lightbox.open{display:flex;animation:fadeIn .2s ease}
+    .lightbox img{max-width:100%;max-height:88vh;border-radius:18px;object-fit:contain;box-shadow:0 12px 48px rgba(0,0,0,.4)}
+    .lightbox-close{position:absolute;top:20px;right:20px;background:rgba(255,255,255,.15);border:none;color:#fff;font-size:1.4rem;width:40px;height:40px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center}
+    footer{text-align:center;font-size:.75rem;color:var(--muted);margin-top:8px}
+    .toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%) translateY(60px);background:var(--accent2);color:#fff;padding:10px 22px;border-radius:100px;font-size:.82rem;font-weight:500;transition:transform .3s;z-index:999;white-space:nowrap;font-family:'Jost',sans-serif}
+    .toast.show{transform:translateX(-50%) translateY(0)}
+    @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+    @keyframes slideUp{from{transform:translateY(60px)}to{transform:translateY(0)}}
+    @keyframes pop{from{transform:scale(.5);opacity:0}to{transform:scale(1);opacity:1}}
+  </style>
+</head>
+<body>
+
+<div class="wrapper" id="shopView">
+  <div class="header">
+    <div class="tag">✦ Feito com carinho</div>
+    <h1>Bottons<br/><em>personalizados</em></h1>
+    <p class="lead">Escolha o seu modelo, monte o pedido aqui<br/>e me manda pelo Instagram. Simples assim 🎀</p>
+  </div>
+  <div class="prazo-bar"><span>⏱️</span><span>Prazo de produção e entrega: <strong>7 a 10 dias úteis</strong></span></div>
+  <div class="gallery-section" id="gallerySection" style="display:none">
+    <div class="gallery-title">Exemplos de pedidos</div>
+    <div class="gallery-grid" id="galleryGrid"></div>
+  </div>
+  <input type="file" id="galleryFileInput" accept="image/*" multiple style="display:none" onchange="handleGalleryUpload(this.files)"/>
+  <div class="deco"><span class="deco-dot">· · ·</span></div>
+  <div class="section-label">Toque para selecionar</div>
+  <div class="products" id="productList"></div>
+  <div class="bulk-section">
+    <div class="bulk-toggle" onclick="toggleBulk()">
+      <span class="bulk-toggle-icon">📦</span>
+      <div class="bulk-toggle-text">
+        <div class="bulk-toggle-title">Vai pedir em quantidade?</div>
+        <div class="bulk-toggle-sub">Veja os preços especiais por volume</div>
+      </div>
+      <span class="bulk-chevron" id="bulkChevron">▼</span>
+    </div>
+    <div class="bulk-body" id="bulkBody">
+      <div class="bulk-tier">
+        <div class="bulk-tier-header"><div class="bulk-dot"></div><div class="bulk-tier-label">Acima de 20 unidades</div></div>
+        <div class="bulk-rows">
+          <div class="bulk-row"><span class="bulk-row-name">📌 Broche alfinete 32mm</span><span class="bulk-row-price">R$4,80</span></div>
+          <div class="bulk-row"><span class="bulk-row-name">📍 Broche alfinete 44mm</span><span class="bulk-row-price">R$6,80</span></div>
+          <div class="bulk-row"><span class="bulk-row-name">🧲 Bottom ímã 58mm</span><span class="bulk-row-price">R$9,50</span></div>
+        </div>
+      </div>
+      <div class="bulk-tier">
+        <div class="bulk-tier-header"><div class="bulk-dot" style="background:#8c5e3c"></div><div class="bulk-tier-label">Acima de 50 unidades</div></div>
+        <div class="bulk-rows">
+          <div class="bulk-row"><span class="bulk-row-name">📌 Broche alfinete 32mm</span><span class="bulk-row-price">R$4,60</span></div>
+          <div class="bulk-row"><span class="bulk-row-name">📍 Broche alfinete 44mm</span><span class="bulk-row-price">R$6,60</span></div>
+          <div class="bulk-row"><span class="bulk-row-name">🧲 Bottom ímã 58mm</span><span class="bulk-row-price">R$9,20</span></div>
+        </div>
+      </div>
+      <div class="bulk-tier">
+        <div class="bulk-tier-header"><div class="bulk-dot" style="background:#5a3e2b"></div><div class="bulk-tier-label">Acima de 100 unidades</div></div>
+        <div class="bulk-rows">
+          <div class="bulk-row"><span class="bulk-row-name">📌 Broche alfinete 32mm</span><span class="bulk-row-price">R$4,40</span></div>
+          <div class="bulk-row"><span class="bulk-row-name">📍 Broche alfinete 44mm</span><span class="bulk-row-price">R$6,40</span></div>
+          <div class="bulk-row"><span class="bulk-row-name">🧲 Bottom ímã 58mm</span><span class="bulk-row-price">R$8,90</span></div>
+        </div>
+      </div>
+      <div class="bulk-note">✨ Espelhos e chaveiros em quantidade? Me chama no Instagram <strong>@_kolm.co</strong> para um orçamento personalizado.</div>
+    </div>
+  </div>
+  <footer onclick="footerTap()" style="cursor:default">Feito com 💛 · @_kolm.co</footer>
+</div>
+
+<div class="admin-wrap" id="adminView">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px">
+    <div>
+      <div style="font-size:.72rem;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px">Painel</div>
+      <div style="font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:600">kolm.co</div>
+    </div>
+    <button onclick="closeAdmin()" style="background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:8px 16px;font-family:'Jost',sans-serif;font-size:.8rem;color:var(--muted);cursor:pointer">← Voltar</button>
+  </div>
+  <div class="admin-tabs">
+    <button class="admin-tab active" onclick="switchTab('dashboard')">📊 Pedidos</button>
+    <button class="admin-tab" onclick="switchTab('estoque')">📦 Estoque</button>
+    <button class="admin-tab" onclick="switchTab('cupons')">🏷️ Cupons</button>
+  </div>
+  <div class="admin-panel active" id="tab-dashboard">
+    <div class="stats-grid" id="statsGrid"></div>
+    <button class="export-btn" onclick="exportCSV()">⬇️ Exportar pedidos (.csv)</button>
+    <div class="filter-row">
+      <button class="filter-btn active" onclick="setFilter('todos',this)">Todos</button>
+      <button class="filter-btn" onclick="setFilter('pendente',this)">Pendente</button>
+      <button class="filter-btn" onclick="setFilter('confirmado',this)">Confirmado</button>
+      <button class="filter-btn" onclick="setFilter('entregue',this)">Entregue</button>
+      <button class="filter-btn" onclick="setFilter('cancelado',this)">Cancelado</button>
+    </div>
+    <div id="ordersList"></div>
+  </div>
+  <div class="admin-panel" id="tab-estoque">
+    <div class="admin-section-title">Produtos esgotados</div>
+    <div class="admin-card">
+      <p style="font-size:.82rem;color:var(--muted);margin-bottom:16px;line-height:1.6">Marque os produtos que estão esgotados. Aparece para todos que acessarem a loja.</p>
+      <div id="adminToggles"></div>
+    </div>
+  </div>
+  <div class="admin-panel" id="tab-cupons">
+    <div class="admin-section-title">Cupons ativos</div>
+    <div class="admin-card">
+      <div id="couponAdminList"></div>
+      <div class="coupon-add-row">
+        <input class="coupon-add-input" id="newCouponCode" placeholder="Código (ex: LET10)" maxlength="20"/>
+        <input class="coupon-pct-input" id="newCouponPct" type="number" min="1" max="99" placeholder="%" value="10"/>
+        <button class="coupon-add-btn" onclick="addCoupon()">+ Adicionar</button>
+      </div>
+    </div>
+  </div>
+  <!-- GALERIA NO ADMIN -->
+  <div style="margin-top:8px">
+    <div class="admin-section-title">Fotos da galeria</div>
+    <div class="admin-card">
+      <div class="gallery-grid" id="adminGalleryGrid"></div>
+      <input type="file" id="adminGalleryInput" accept="image/*" multiple style="display:none" onchange="handleGalleryUpload(this.files)"/>
+    </div>
+  </div>
+</div>
+
+<button class="cart-bar" id="cartBar" onclick="openModal()">
+  <span>🛒</span>
+  <span class="cart-label" id="cartLabel">Ver carrinho</span>
+  <span class="cart-total" id="cartTotal"></span>
+</button>
+
+<div class="overlay" id="overlay" onclick="handleOverlayClick(event)">
+  <div class="modal" id="modal">
+    <div class="modal-handle"></div>
+    <div id="screenOrder">
+      <div class="modal-title">Seu pedido</div>
+      <div class="cart-items" id="cartItems"></div>
+      <div class="cart-divider"></div>
+      <div class="totals-block" id="totalsBlock"></div>
+      <div class="obs-section">
+        <label class="obs-label">📝 Observações (opcional)</label>
+        <textarea class="obs-textarea" id="obsInput" placeholder="Ex: arte diferente para cada botton, é um presente, precisa de embalagem especial..."></textarea>
+      </div>
+      <div class="coupon-section">
+        <div class="coupon-toggle" onclick="toggleCouponForm()"><span>🏷️</span><span class="coupon-toggle-label">Tem um cupom de desconto?</span></div>
+        <div class="coupon-form" id="couponForm">
+          <div class="coupon-input-row">
+            <input class="coupon-input" id="couponInput" placeholder="Digite seu código aqui" maxlength="20"/>
+            <button class="coupon-apply" onclick="applyCoupon()">Aplicar</button>
+          </div>
+          <div class="coupon-msg" id="couponMsg"></div>
+          <div id="couponActiveBadge"></div>
+        </div>
+      </div>
+      <div style="height:4px"></div>
+      <div class="section-label" style="margin-bottom:10px">Pagamento · Pix</div>
+      <div class="pix-box-modal">
+        <div>
+          <div class="pix-key-m" id="pixCopiaCola">Gerando...</div>
+          <div style="font-size:.68rem;color:var(--muted);margin-top:3px">Copia e Cola · valor já incluso</div>
+        </div>
+        <button class="copy-sm" onclick="copyPixPayload()">Copiar</button>
+      </div>
+      <p class="pix-hint-m" style="margin-top:8px">Cole no app do banco → o valor já vem preenchido.</p>
+      <div class="no-wpp">
+        <span style="font-size:1.1rem;flex-shrink:0">🚫</span>
+        <div class="no-wpp-text"><strong>Sem WhatsApp.</strong> Pedidos só pelo Instagram — manda o comprovante + sua arte no direct!</div>
+      </div>
+      <button class="btn-primary" id="btnGerar" onclick="gerarPedido()">✨ Gerar código do pedido</button>
+      <a class="btn-primary" id="btnInsta" href="https://www.instagram.com/_kolm.co?hl=pt" target="_blank" rel="noopener" style="display:none;background:#c96d3f">📸 Enviar pedido no Instagram</a>
+      <button class="btn-secondary" onclick="closeModal()">Continuar adicionando</button>
+    </div>
+    <div class="success-screen" id="screenSuccess">
+      <div class="success-icon">🎉</div>
+      <div class="success-title">Pedido gerado!</div>
+      <div class="success-text">Seu código foi copiado automaticamente.<br/>Cola no direct do Instagram junto com o comprovante e sua arte. Respondo em breve! 🎀</div>
+      <div class="success-code" id="successCode"></div>
+      <div class="no-wpp" style="text-align:left">
+        <span style="font-size:1.1rem;flex-shrink:0">⏱️</span>
+        <div class="no-wpp-text">Prazo: <strong>7 a 10 dias úteis</strong> após confirmação do pagamento.</div>
+      </div>
+      <div style="height:12px"></div>
+      <a class="btn-primary" href="https://www.instagram.com/_kolm.co?hl=pt" target="_blank" rel="noopener" style="background:#c96d3f">📸 Ir para o Instagram</a>
+      <button class="btn-secondary" onclick="novosPedidos()">Fazer novo pedido</button>
+    </div>
+  </div>
+</div>
+
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <button class="lightbox-close">✕</button>
+  <img id="lightboxImg" src="" alt=""/>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const PRODUCTS=[
+  {id:0,icon:'📌',size:'32mm',name:'Bottom Alfinete',sub:'Broche',price:5.00},
+  {id:1,icon:'📍',size:'44mm',name:'Bottom Alfinete',sub:'Broche',price:7.00},
+  {id:2,icon:'🧲',size:'58mm',name:'Bottom Ímã',sub:'',price:10.00},
+  {id:3,icon:'✨',size:'58mm',name:'Bottom Espelho',sub:'Ímã espelhado',price:15.00},
+  {id:4,icon:'🔑',size:'58mm',name:'Chaveiro Simples',sub:'',price:14.90},
+  {id:5,icon:'🗝️',size:'58mm',name:'Chaveiro Completo',sub:'',price:19.90},
+];
+const GROUPS=[
+  {label:'📌 Broches · Alfinete',ids:[0,1]},
+  {label:'🧲 Bottons · Ímã & Espelho',ids:[2,3]},
+  {label:'🔑 Chaveiros',ids:[4,5]},
+];
+const DEFAULT_COUPONS=[
+  {code:'KOLM10',pct:10},{code:'AMOR10',pct:10},{code:'COPA10',pct:10},
+  {code:'GABI10',pct:10},{code:'FER10',pct:10},{code:'GI10',pct:10},
+  {code:'ISA10',pct:10},{code:'MAY10',pct:10}
+];
+const STATUSES=['pendente','confirmado','entregue','cancelado'];
+let cart={}, activeCoupon=null, currentFilter='todos';
+let footerTaps=0, footerTimer=null;
+
+/* ── STORAGE com fallback ── */
+const SCRIPT_URL='https://script.google.com/macros/s/AKfycbxv_Yj0TyXxjRPLoE5mJc57RDEMBD3hrl_qX0KwkwAz6H4Z98l_jzOSIg4XLDxZIvOC/exec';
+
+async function scriptPost(data){
+  try{
+    await fetch(SCRIPT_URL,{method:'POST',body:JSON.stringify(data)});
+  }catch(e){console.log('script error',e)}
+}
+
+async function scriptGet(){
+  try{
+    const r=await fetch(SCRIPT_URL);
+    const d=await r.json();
+    return d.orders||[];
+  }catch(e){return[]}
+}
+
+/* ── MATH ── */
+function rawTotal(){return Object.entries(cart).reduce((s,[id,q])=>s+PRODUCTS[id].price*q,0)}
+function discountAmt(){return activeCoupon?rawTotal()*(activeCoupon.pct/100):0}
+function finalTotal(){return rawTotal()-discountAmt()}
+function fmt(v){return'R$'+v.toFixed(2).replace('.',',')}
+function cartCount(){return Object.values(cart).reduce((s,q)=>s+q,0)}
+function genId(){return'KLM-'+Date.now().toString(36).toUpperCase()+'-'+Math.random().toString(36).substring(2,5).toUpperCase()}
+
+/* ── GALERIA ── */
+async function renderGallery(){
+  const imgs=await getGallery();
+  const pub=document.getElementById('galleryGrid');
+  const adm=document.getElementById('adminGalleryGrid');
+  const sec=document.getElementById('gallerySection');
+  if(pub){
+    pub.innerHTML='';
+    imgs.forEach((img,i)=>{
+      const el=document.createElement('div');el.className='gallery-item';
+      el.innerHTML=`<img src="${img}" alt="Exemplo ${i+1}" loading="lazy"/>`;
+      el.querySelector('img').onclick=()=>openLightbox(img);
+      pub.appendChild(el);
+    });
+    if(sec)sec.style.display=imgs.length?'block':'none';
+  }
+  if(adm){
+    adm.innerHTML='';
+    imgs.forEach((img,i)=>{
+      const el=document.createElement('div');el.className='gallery-item';
+      el.innerHTML=`<img src="${img}" alt="Exemplo ${i+1}" loading="lazy"/><button class="del-btn" onclick="delGalleryImg(${i},event)">✕</button>`;
+      el.querySelector('img').onclick=()=>openLightbox(img);
+      adm.appendChild(el);
+    });
+    if(imgs.length<9){
+      const add=document.createElement('div');add.className='gallery-add';
+      add.innerHTML=`<div class="gallery-add-icon">📷</div><div class="gallery-add-label">Adicionar foto</div>`;
+      add.onclick=()=>document.getElementById('adminGalleryInput').click();
+      adm.appendChild(add);
+    }
+  }
+}
+async function delGalleryImg(i,e){
+  e.stopPropagation();
+  const imgs=await getGallery();imgs.splice(i,1);await setGallery(imgs);renderGallery();
+}
+async function handleGalleryUpload(files){
+  const imgs=await getGallery();
+  const slots=9-imgs.length;
+  const list=Array.from(files).slice(0,slots).filter(f=>f.type.startsWith('image/'));
+  if(!list.length)return;
+  let done=0;
+  list.forEach(f=>{
+    const r=new FileReader();
+    r.onload=async e=>{
+      imgs.push(e.target.result);done++;
+      if(done===list.length){await setGallery(imgs);renderGallery();showToast(`✓ ${done} foto${done>1?'s':''} adicionada${done>1?'s':''}!`)}
+    };
+    r.readAsDataURL(f);
+  });
+}
+function openLightbox(src){document.getElementById('lightboxImg').src=src;document.getElementById('lightbox').classList.add('open')}
+function closeLightbox(){document.getElementById('lightbox').classList.remove('open')}
+
+/* ── PRODUTOS ── */
+async function renderProducts(){
+  let stock;
+  try{const v=localStorage.getItem('kolm_stock');stock=v?JSON.parse(v):PRODUCTS.map(()=>false)}catch{stock=PRODUCTS.map(()=>false)}
+  const list=document.getElementById('productList');list.innerHTML='';
+  GROUPS.forEach(g=>{
+    const lbl=document.createElement('div');lbl.className='category-label';lbl.textContent=g.label;list.appendChild(lbl);
+    g.ids.forEach(id=>{
+      const p=PRODUCTS[id],esg=stock[id],qty=cart[id]||0,sel=qty>0;
+      const c=document.createElement('div');
+      c.className='product-card'+(esg?' esgotado':'')+(sel?' selected':'');
+      if(!esg)c.onclick=()=>toggleSelect(id);
+      c.innerHTML=`<div class="esgotado-stamp">Esgotado</div>
+        <div class="pin-icon">${p.icon}<span class="pin-size">${p.size}</span></div>
+        <div class="product-info">
+          <div class="product-name">${p.name}</div>
+          ${p.sub?`<div class="product-sub">${p.sub}</div>`:''}
+          <div class="qty-row">
+            <button class="qty-btn" onclick="changeQty(event,${id},-1)">−</button>
+            <span class="qty-val">${qty}</span>
+            <button class="qty-btn" onclick="changeQty(event,${id},+1)">+</button>
+          </div>
+        </div>
+        <div class="product-price"><div class="price-val">${fmt(p.price)}</div><span class="price-unit">por unidade</span></div>`;
+      list.appendChild(c);
+    });
+  });
+  updateCartBar();
+}
+function toggleSelect(id){cart[id]?delete cart[id]:cart[id]=1;renderProducts()}
+function changeQty(e,id,d){e.stopPropagation();const q=(cart[id]||0)+d;q<=0?delete cart[id]:cart[id]=q;renderProducts()}
+function updateCartBar(){
+  const cnt=cartCount();
+  document.getElementById('cartLabel').textContent=cnt?`${cnt} item${cnt>1?'s':''} no carrinho`:'Carrinho vazio';
+  document.getElementById('cartTotal').textContent=cnt?fmt(finalTotal()):'';
+  document.getElementById('cartBar').classList.toggle('visible',cnt>0);
+}
+
+/* ── BULK ── */
+function toggleBulk(){
+  document.getElementById('bulkBody').classList.toggle('open');
+  document.getElementById('bulkChevron').classList.toggle('open');
+}
+
+/* ── MODAL ── */
+function openModal(){
+  if(!cartCount())return;
+  document.getElementById('screenOrder').style.display='block';
+  document.getElementById('screenSuccess').style.display='none';
+  document.getElementById('btnGerar').style.display='flex';
+  document.getElementById('btnInsta').style.display='none';
+  renderCartModal();renderTotals();renderCouponBadge();updatePixPayload();
+  document.getElementById('overlay').classList.add('open');
+}
+function closeModal(){document.getElementById('overlay').classList.remove('open')}
+function handleOverlayClick(e){if(e.target===document.getElementById('overlay'))closeModal()}
+
+function renderCartModal(){
+  const el=document.getElementById('cartItems');el.innerHTML='';
+  Object.entries(cart).forEach(([id,qty])=>{
+    const p=PRODUCTS[id];
+    const d=document.createElement('div');d.className='cart-item';
+    d.innerHTML=`<div class="ci-icon">${p.icon}</div>
+      <div class="ci-info"><div class="ci-name">${p.name} · ${p.size}</div>${p.sub?`<div class="ci-size">${p.sub}</div>`:''}<div class="ci-qty">${qty}x ${fmt(p.price)}</div></div>
+      <div class="ci-price">${fmt(p.price*qty)}</div>`;
+    el.appendChild(d);
+  });
+}
+function renderTotals(){
+  const raw=rawTotal(),disc=discountAmt(),fin=finalTotal();
+  let h=`<div class="total-row"><span class="tr-label">Subtotal</span><span class="tr-val">${fmt(raw)}</span></div>`;
+  if(activeCoupon)h+=`<div class="total-row tr-discount"><span class="tr-label">🏷️ ${activeCoupon.code} (${activeCoupon.pct}% off)</span><span class="tr-val">− ${fmt(disc)}</span></div>`;
+  h+=`<div class="cart-divider" style="margin:8px 0"></div><div class="total-final-row"><span class="tf-label">Total</span><span class="tf-val">${fmt(fin)}</span></div>`;
+  document.getElementById('totalsBlock').innerHTML=h;
+}
+function renderCouponBadge(){
+  document.getElementById('couponActiveBadge').innerHTML=activeCoupon
+    ?`<div class="coupon-active-badge">🏷️ ${activeCoupon.code} · ${activeCoupon.pct}% off <button class="coupon-remove" onclick="removeCoupon()">✕</button></div>`:'';
+}
+function toggleCouponForm(){document.getElementById('couponForm').classList.toggle('open')}
+
+async function applyCoupon(){
+  const val=document.getElementById('couponInput').value.trim().toUpperCase();
+  const msg=document.getElementById('couponMsg');
+  if(!val){msg.textContent='Digite um código.';msg.className='coupon-msg error';return}
+  
+  // Tenta buscar do Sheets, mas se falhar usa os defaults
+  let list=DEFAULT_COUPONS;
+  try{
+    const r=await fetch(SCRIPT_URL+'?action=get_config&t='+Date.now());
+    const d=await r.json();
+    if(d.coupons&&d.coupons.length)list=d.coupons;
+  }catch{}
+  
+  const found=list.find(c=>c.code===val);
+  if(found){
+    activeCoupon=found;
+    msg.textContent=`✓ "${found.code}" aplicado! ${found.pct}% de desconto.`;
+    msg.className='coupon-msg success';
+  } else {
+    activeCoupon=null;
+    msg.textContent='Cupom inválido ou expirado.';
+    msg.className='coupon-msg error';
+  }
+  renderTotals();renderCouponBadge();updatePixPayload();
+}
+function removeCoupon(){
+  activeCoupon=null;
+  document.getElementById('couponInput').value='';
+  document.getElementById('couponMsg').className='coupon-msg';
+  renderTotals();renderCouponBadge();updatePixPayload();
+}
+
+/* ── PIX ── */
+function buildPix(valor){
+  const chave='edd13d3e-5852-4874-abe9-b95b6ccc3458',nome='KOLM CO',cidade='SAO PAULO',txid='KOLMPEDIDO';
+  const v=valor.toFixed(2);
+  const tlv=(id,val)=>id+String(val.length).padStart(2,'0')+val;
+  function crc16(s){let c=0xFFFF;for(let i=0;i<s.length;i++){c^=s.charCodeAt(i)<<8;for(let j=0;j<8;j++)c=(c&0x8000)?(c<<1)^0x1021:(c<<1)}return(c&0xFFFF).toString(16).toUpperCase().padStart(4,'0')}
+  const merchant=tlv('26',tlv('00','BR.GOV.BCB.PIX')+tlv('01',chave));
+  const add=tlv('62',tlv('05',txid));
+  const body=tlv('00','01')+merchant+tlv('52','0000')+tlv('53','986')+tlv('54',v)+tlv('58','BR')+tlv('59',nome)+tlv('60',cidade)+add+'6304';
+  return body+crc16(body);
+}
+function updatePixPayload(){
+  const el=document.getElementById('pixCopiaCola');
+  if(el)el.textContent=buildPix(finalTotal());
+}
+function copyPixPayload(){
+  navigator.clipboard.writeText(buildPix(finalTotal())).then(()=>showToast('✓ Pix copiado!'));
+}
+
+/* ── GERAR PEDIDO ── */
+async function gerarPedido(){
+  const code=genId();
+  const now=new Date();
+  const obs=document.getElementById('obsInput').value.trim();
+  const items=Object.entries(cart).map(([id,qty])=>{
+    const p=PRODUCTS[id];return{id:+id,name:p.name,size:p.size,qty,unitPrice:p.price,subtotal:p.price*qty};
+  });
+  const raw=rawTotal(),disc=discountAmt(),fin=finalTotal();
+  const order={code,date:now.toISOString(),items,raw,discount:disc,coupon:activeCoupon?.code||null,couponPct:activeCoupon?.pct||null,total:fin,obs:obs||null,status:'pendente'};
+
+  // Salva no Google Sheets
+  await scriptPost({action:'save_order',order});
+
+  let lines=[`Olá! Segue meu pedido 🎀\n`,`Código: ${code}`,`Data: ${now.toLocaleDateString('pt-BR')}\n`,'Itens:'];
+  items.forEach(i=>lines.push(`• ${i.qty}x ${i.name} ${i.size} — ${fmt(i.subtotal)}`));
+  lines.push(`\nSubtotal: ${fmt(raw)}`);
+  if(activeCoupon)lines.push(`Cupom ${activeCoupon.code}: − ${fmt(disc)} (${activeCoupon.pct}% off)`);
+  lines.push(`Total: ${fmt(fin)}`);
+  if(obs)lines.push(`\nObs: ${obs}`);
+  lines.push(`\n(vou enviar o comprovante e minha arte em seguida!)`);
+  navigator.clipboard.writeText(lines.join('\n')).catch(()=>{});
+  document.getElementById('screenOrder').style.display='none';
+  document.getElementById('successCode').textContent=code;
+  document.getElementById('screenSuccess').style.display='block';
+  document.getElementById('modal').scrollTop=0;
+}
+function novosPedidos(){
+  cart={};activeCoupon=null;
+  document.getElementById('obsInput').value='';
+  document.getElementById('couponInput').value='';
+  document.getElementById('couponMsg').className='coupon-msg';
+  renderProducts();closeModal();
+}
+
+/* ── ADMIN ── */
+function openAdmin(){
+  document.getElementById('shopView').style.display='none';
+  document.getElementById('cartBar').style.display='none';
+  document.getElementById('adminView').style.display='block';
+  renderDashboard();renderAdminStock();renderCouponAdmin();renderGallery();
+}
+function closeAdmin(){
+  document.getElementById('adminView').style.display='none';
+  document.getElementById('shopView').style.display='block';
+  document.getElementById('cartBar').style.display='';
+}
+function switchTab(name){
+  const tabs=['dashboard','estoque','cupons'];
+  document.querySelectorAll('.admin-tab').forEach((t,i)=>t.classList.toggle('active',tabs[i]===name));
+  document.querySelectorAll('.admin-panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('tab-'+name).classList.add('active');
+  if(name==='dashboard')renderDashboard();
+}
+function footerTap(){
+  footerTaps++;clearTimeout(footerTimer);
+  footerTimer=setTimeout(()=>footerTaps=0,2000);
+  if(footerTaps>=5){footerTaps=0;openAdmin()}
+}
+
+/* ── DASHBOARD ── */
+async function renderDashboard(){const o=await getOrders();renderStats(o);renderOrders(o)}
+function renderStats(orders){
+  const total=orders.length;
+  const receita=orders.filter(o=>o.status!=='cancelado').reduce((s,o)=>s+o.total,0);
+  const pendentes=orders.filter(o=>o.status==='pendente').length;
+  const entregues=orders.filter(o=>o.status==='entregue').length;
+  document.getElementById('statsGrid').innerHTML=`
+    <div class="stat-card"><div class="stat-label">Total de pedidos</div><div class="stat-val">${total}</div><div class="stat-sub">desde o início</div></div>
+    <div class="stat-card"><div class="stat-label">Receita gerada</div><div class="stat-val" style="font-size:1.35rem">${fmt(receita)}</div><div class="stat-sub">excl. cancelados</div></div>
+    <div class="stat-card"><div class="stat-label">Pendentes</div><div class="stat-val" style="color:#e65100">${pendentes}</div><div class="stat-sub">aguardando</div></div>
+    <div class="stat-card"><div class="stat-label">Entregues</div><div class="stat-val" style="color:#2e7d32">${entregues}</div><div class="stat-sub">concluídos</div></div>`;
+}
+function setFilter(f,btn){
+  currentFilter=f;
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  getOrders().then(o=>renderOrders(o));
+}
+function renderOrders(all){
+  const orders=currentFilter==='todos'?all:all.filter(o=>o.status===currentFilter);
+  const el=document.getElementById('ordersList');
+  if(!orders.length){el.innerHTML=`<div class="empty-state"><div class="e-icon">📭</div><p>${all.length===0?'Nenhum pedido ainda.':'Nenhum pedido com esse status.'}</p></div>`;return}
+  el.innerHTML='';
+  orders.forEach(o=>{
+    const d=document.createElement('div');d.className='order-card';
+    const dl=new Date(o.date).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit',year:'2-digit',hour:'2-digit',minute:'2-digit'});
+    const il=o.items.map(i=>`${i.qty}x ${i.name} ${i.size}`).join(' · ');
+    const opts=STATUSES.map(s=>`<option value="${s}" ${o.status===s?'selected':''}>${s.charAt(0).toUpperCase()+s.slice(1)}</option>`).join('');
+    d.innerHTML=`
+      <div class="order-header">
+        <div><div class="order-num">${o.code}</div><div class="order-date">${dl}</div></div>
+        <select class="order-status s-${o.status}" onchange="updateStatus('${o.code}',this.value,this)">${opts}</select>
+      </div>
+      ${o.obs?`<div class="order-obs">💬 ${o.obs}</div>`:''}
+      <div class="order-items-list">${il}</div>
+      <div class="order-footer">
+        <div>${o.coupon?`<span class="order-coupon">🏷️ ${o.coupon} −${o.couponPct}%</span>`:''}</div>
+        <div style="display:flex;align-items:center;gap:12px">
+          <div class="order-total">${fmt(o.total)}</div>
+          <button class="order-del" onclick="deleteOrder('${o.code}')">🗑</button>
+        </div>
+      </div>`;
+    el.appendChild(d);
+  });
+}
+async function updateStatus(code,ns,sel){
+  await scriptPost({action:'update_status',code,status:ns});
+  sel.className=`order-status s-${ns}`;
+  renderStats(await getOrders());
+  showToast(`${code} → ${ns}`);
+}
+async function deleteOrder(code){
+  await scriptPost({action:'update_status',code,status:'cancelado'});
+  renderDashboard();
+  showToast('Pedido marcado como cancelado');
+}
+async function exportCSV(){
+  const orders=await getOrders();if(!orders.length){showToast('Nenhum pedido');return}
+  const rows=[['Código','Data','Itens','Subtotal','Cupom','Desconto','Total','Status','Observação']];
+  orders.forEach(o=>rows.push([o.code,new Date(o.date).toLocaleDateString('pt-BR'),o.items.map(i=>`${i.qty}x ${i.name} ${i.size}`).join('; '),o.raw.toFixed(2).replace('.',','),o.coupon||'',o.discount.toFixed(2).replace('.',','),o.total.toFixed(2).replace('.',','),o.status,o.obs||'']));
+  const csv=rows.map(r=>r.map(c=>`"${c}"`).join(';')).join('\n');
+  const a=document.createElement('a');a.href='data:text/csv;charset=utf-8,\uFEFF'+encodeURIComponent(csv);a.download='kolm_pedidos.csv';a.click();
+  showToast('✓ CSV exportado!');
+}
+
+/* ── ESTOQUE ── */
+async function renderAdminStock(){
+  const el=document.getElementById('adminToggles');
+  if(!el)return;
+  el.innerHTML='';
+  const s=await getStock();
+  PRODUCTS.forEach(p=>{
+    const row=document.createElement('div');row.className='toggle-row';
+    row.innerHTML=`<span class="toggle-name">${p.icon} ${p.name} ${p.size} · ${fmt(p.price)}</span>
+      <label class="toggle-switch"><input type="checkbox" ${s[p.id]?'checked':''} onchange="toggleEsgotado(${p.id},this.checked)"/><span class="toggle-track"></span></label>`;
+    el.appendChild(row);
+  });
+  // Botão copiar link
+  const s2=await getStock();
+  const esgotados=s2.map((e,i)=>e?i:null).filter(x=>x!==null);
+  const base=location.origin+location.pathname;
+  const link=esgotados.length?`${base}?esgotado=${esgotados.join(',')}`:`${base}`;
+  const div=document.createElement('div');
+  div.style.marginTop='16px';
+  div.innerHTML=`
+    <div style="font-size:.75rem;color:var(--muted);margin-bottom:8px">Link da loja com estoque atualizado:</div>
+    <div style="display:flex;gap:8px;align-items:center">
+      <div style="font-size:.75rem;background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:8px 12px;flex:1;word-break:break-all;color:var(--accent2)">${link}</div>
+      <button onclick="copiarLinkLoja()" class="copy-sm">Copiar</button>
+    </div>
+    <div style="font-size:.72rem;color:var(--muted);margin-top:8px">Cole esse link no Instagram bio. Quem acessar vai ver o estoque certo.</div>`;
+  el.appendChild(div);
+}
+
+function copiarLinkLoja(){
+  const s=JSON.parse(localStorage.getItem('kolm_stock')||'[]');
+  const esgotados=s.map((e,i)=>e?i:null).filter(x=>x!==null);
+  const base=location.origin+location.pathname.replace('?','').split('?')[0];
+  const link=esgotados.length?`${base}?esgotado=${esgotados.join(',')}`:`${base}`;
+  navigator.clipboard.writeText(link).then(()=>showToast('✓ Link copiado! Cola no Instagram'));
+}
+
+async function toggleEsgotado(i,val){
+  const s=await getStock();
+  s[i]=val;
+  await setStock(s);
+  renderProducts();
+  renderAdminStock();
+}
+
+async function renderCouponAdmin(){
+  const el=document.getElementById('couponAdminList');if(!el)return;
+  el.innerHTML='<div style="font-size:.8rem;color:var(--muted);padding:8px">Carregando...</div>';
+  const arr=await getCoupons();
+  el.innerHTML=arr.length?'':'<div style="font-size:.8rem;color:var(--muted);padding:8px 0">Nenhum cupom.</div>';
+  arr.forEach(c=>{
+    const d=document.createElement('div');d.className='coupon-admin-item';
+    d.innerHTML=`<div class="coupon-admin-info">${c.code}<span>${c.pct}% off</span></div><button class="coupon-del" onclick="deleteCoupon('${c.code}')">Remover</button>`;
+    el.appendChild(d);
+  });
+}
+
+async function addCoupon(){
+  const code=document.getElementById('newCouponCode').value.trim().toUpperCase();
+  const pct=parseInt(document.getElementById('newCouponPct').value)||10;
+  if(!code){showToast('Digite o código');return}
+  const arr=await getCoupons();
+  if(arr.find(c=>c.code===code)){showToast('Cupom já existe');return}
+  arr.push({code,pct});
+  await setCoupons(arr);
+  renderCouponAdmin();
+  document.getElementById('newCouponCode').value='';
+  document.getElementById('newCouponPct').value='10';
+  showToast('✓ '+code+' adicionado!');
+}
+
+async function deleteCoupon(code){
+  const arr=(await getCoupons()).filter(c=>c.code!==code);
+  await setCoupons(arr);
+  if(activeCoupon?.code===code){activeCoupon=null;renderTotals();renderCouponBadge()}
+  renderCouponAdmin();
+  showToast('Cupom removido');
+}
+
+/* ── UTILS ── */
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)}
+
+/* ── INIT ── */
+async function init(){
+  renderProducts();
+  renderGallery();
+  if(location.search.includes('admin'))openAdmin();
+}
+init();
+</script>
+</body>
+</html>
